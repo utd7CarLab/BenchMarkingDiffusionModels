@@ -143,16 +143,6 @@ python train.py --model transunet --data_path ./data --epochs 200 --batch_size 8
 python eval.py --model diffusion --data_path ./data --checkpoint ./checkpoints/diffusion.pth
 ```
 
----
-
-## 📊 Evaluation Metrics
-
-* Dice Coefficient (DSC)
-* Intersection over Union (IoU)
-* Hausdorff Distance
-* Precision / Recall
-
----
 
 ## 📜 Citation
 
