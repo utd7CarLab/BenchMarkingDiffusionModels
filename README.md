@@ -126,17 +126,6 @@ conda activate oct-benchmark
 pip install -r requirements.txt
 ```
 
-Dependencies include:
-
-* PyTorch ≥ 1.11
-* MONAI
-* SimpleITK
-* torchvision
-* timm
-* einops
-* numpy, scipy, scikit-learn, scikit-image
-* matplotlib, seaborn
-
 ---
 
 ## 🧪 Usage
