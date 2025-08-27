@@ -24,16 +24,7 @@ class BCEDiceLoss(nn.Module):
         intersection = (input * target)
         dice1 = (2. * intersection.sum(1) + smooth) / (input.sum(1) + target.sum(1) + smooth)
         dice1 = 1 - dice1.sum() / num
-
-        with torch.no_grad():
-            input_thresh = (input > 0.5)*1
-        num = target.size(0)
-        input_thresh = input_thresh.view(num, -1)
-        target = target.view(num, -1)
-        intersection = (input_thresh * target)
-        dice2 = (2. * intersection.sum(1) + smooth) / (input_thresh.sum(1) + target.sum(1) + smooth)
-        dice2 = 1 - dice2.sum() / num
-        return 0.5 * bce + (dice1 + dice2)/2
+        return 0.5 * bce + dice1
 
 class BCE_MAE_MSE_Loss(nn.Module):
     def __init__(self):
